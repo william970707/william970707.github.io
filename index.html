@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wenli Zhang | Marketing Portfolio</title>
+  <meta name="description" content="Marketing portfolio of Wenli Zhang: content, audience insight, data-informed marketing and visual reporting." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #182033;
+      --muted: #657084;
+      --line: #e5e9f0;
+      --blue: #1f4ed8;
+      --blue-dark: #183a9e;
+      --mint: #17b890;
+      --lavender: #7c6ee6;
+      --shadow: 0 16px 40px rgba(24, 32, 51, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #eaf0ff 0, transparent 32%),
+                  radial-gradient(circle at top right, #e9fff7 0, transparent 28%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(246, 248, 251, 0.82);
+      border-bottom: 1px solid rgba(229, 233, 240, 0.8);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .hero {
+      padding: 92px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--blue);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 0.88rem;
+      font-weight: 650;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+      margin: 0 0 20px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.18rem, 2vw, 1.55rem);
+      max-width: 800px;
+      color: #344056;
+      margin: 0 0 24px;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(229, 233, 240, 0.9);
+      border-radius: 32px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini-dashboard {
+      background: #0f172a;
+      color: white;
+      border-radius: 26px;
+      padding: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mini-dashboard::after {
+      content: "";
+      position: absolute;
+      inset: -80px -80px auto auto;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(23, 184, 144, 0.22);
+    }
+
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dash-title {
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 5px 9px;
+      white-space: nowrap;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .metric span {
+      display: block;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-top: 4px;
+    }
+
+    .fake-chart {
+      display: flex;
+      align-items: end;
+      gap: 8px;
+      height: 130px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(180deg, #93c5fd, #1f4ed8);
+      min-height: 24px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .section-note {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(24, 32, 51, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #344056;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+      overflow: hidden;
+    }
+
+    .project-visual {
+      min-height: 150px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1f4ed8, #17b890);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-visual.alt {
+      background: linear-gradient(135deg, #7c6ee6, #1f4ed8);
+    }
+
+    .project-visual.light {
+      background: linear-gradient(135deg, #0f172a, #64748b);
+    }
+
+    .project-visual::before,
+    .project-visual::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+    }
+
+    .project-visual::before {
+      width: 110px;
+      height: 110px;
+      top: -26px;
+      right: -24px;
+    }
+
+    .project-visual::after {
+      width: 70px;
+      height: 70px;
+      left: 22px;
+      bottom: 18px;
+    }
+
+    .project-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 8px;
+    }
+
+    .project-card ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .project-card li {
+      margin: 8px 0;
+    }
+
+    .project-actions {
+      margin-top: auto;
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .small-link {
+      font-weight: 750;
+      color: var(--blue);
+      font-size: 0.92rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      background: #101828;
+      color: white;
+      border-radius: 32px;
+      padding: 34px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -90px;
+      top: -90px;
+      border-radius: 50%;
+      background: rgba(31, 78, 216, 0.42);
+    }
+
+    .contact-card h2,
+    .contact-card p,
+    .contact-card .cta-row {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-card p {
+      color: #cbd5e1;
+      max-width: 660px;
+    }
+
+    footer {
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 12px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">Wenli Zhang</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Hong Kong marketing portfolio</div>
+          <h1>Content, audience insight & data-informed marketing.</h1>
+          <p class="hero-subtitle">Marketing & Communications candidate with a background in Advertising and Communication & New Media.</p>
+          <p class="hero-copy">I am interested in Marketing Executive, Media Executive, Communications Executive, and content / digital marketing roles in Hong Kong. My work focuses on turning content observations and audience signals into clear, visual, and practical marketing recommendations.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="assets/Wenli_Zhang_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+            <a class="btn btn-secondary" href="mailto:lirielzhang07@gmail.com">Email Me</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Portfolio preview">
+          <div class="mini-dashboard">
+            <div class="dash-top">
+              <div>
+                <div class="dash-title">Mini Content Audit</div>
+                <div class="muted" style="color:#cbd5e1;font-size:.88rem;">Content mix vs audience response</div>
+              </div>
+              <div class="pill">Portfolio Project</div>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span>Sample</span><strong>50</strong></div>
+              <div class="metric"><span>Platform</span><strong>IG</strong></div>
+              <div class="metric"><span>Focus</span><strong>Content</strong></div>
+              <div class="metric"><span>Output</span><strong>5 pages</strong></div>
+            </div>
+            <div class="fake-chart" aria-hidden="true">
+              <div class="bar" style="height:42%"></div>
+              <div class="bar" style="height:72%"></div>
+              <div class="bar" style="height:56%"></div>
+              <div class="bar" style="height:92%"></div>
+              <div class="bar" style="height:64%"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About</h2>
+          <p class="section-note">A concise overview of my background and current direction.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>Current focus</h3>
+            <p class="muted">I recently completed my MA in Communication and New Media at City University of Hong Kong, with a focus on media data analytics. Before that, I studied Advertising at Lanzhou University.</p>
+            <div class="tags">
+              <span class="tag">Marketing</span>
+              <span class="tag">Media planning</span>
+              <span class="tag">Content insight</span>
+              <span class="tag">Data reporting</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>How I position my work</h3>
+            <p class="muted">My background combines communication thinking, content judgement, audience analysis, and basic data handling. Through my 4A agency internship, education experience, and data-related projects, I developed a strong interest in how content, media, and audience behaviour can be analysed to support better marketing decisions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured projects</h2>
+          <p class="section-note">Selected work showing content analysis, audience insight, basic data handling, and visual reporting.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="card project-card">
+            <div class="project-visual"></div>
+            <h3>Content Mix vs Audience Response</h3>
+            <p class="muted">A visual and data-led audit of a Hong Kong lifestyle brand’s Instagram content.</p>
+            <ul>
+              <li>Manually coded posts by content type, message angle, visual focus, CTA, likes and comments.</li>
+              <li>Compared content output with audience response to identify potential mismatches.</li>
+              <li>Produced recommendations for content optimisation and stronger audience engagement.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Excel</span>
+              <span class="tag">Canva</span>
+              <span class="tag">Content audit</span>
+            </div>
+            <div class="project-actions">
+              <a class="small-link" href="assets/instagram-content-audit.pdf" target="_blank" rel="noopener">View case study →</a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-visual alt"></div>
+            <h3>Xiaohongshu Content Pattern Analysis</h3>
+            <p class="muted">A social media engagement project exploring headline and content patterns on Xiaohongshu.</p>
+            <ul>
+              <li>Analysed high-engagement posts to identify headline structures and content patterns.</li>
+              <li>Summarised findings for content optimisation and audience-focused communication.</li>
+              <li>Explored a simple prototype based on high-performing headline patterns.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Social media</span>
+              <span class="tag">Engagement</span>
+              <span class="tag">Content strategy</span>
+            </div>
+            <div class="project-actions">
+              <a class="small-link" href="assets/xiaohongshu-content-analysis.pdf" target="_blank" rel="noopener">View summary →</a>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div class="project-visual light"></div>
+            <h3>Audience Sentiment Analysis</h3>
+            <p class="muted">A text analysis project examining public comments from international media platforms.</p>
+            <ul>
+              <li>Processed 20,000+ public comments for sentiment and topic analysis.</li>
+              <li>Identified key discussion themes and shifts in audience sentiment.</li>
+              <li>Produced an insight report for audience behaviour interpretation.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Text analysis</span>
+              <span class="tag">Audience insight</span>
+              <span class="tag">Reporting</span>
+            </div>
+            <div class="project-actions">
+              <a class="small-link" href="assets/audience-sentiment-analysis.pdf" target="_blank" rel="noopener">View report →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <p class="section-note">A practical skill set for junior marketing, media, content and communications roles.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="card skill-card">
+            <h3>Marketing & Communications</h3>
+            <p>Campaign support, content optimisation, market research, audience insight, presentation materials.</p>
+          </div>
+          <div class="card skill-card">
+            <h3>Data & Reporting</h3>
+            <p>Excel, data cleaning, engagement analysis, sentiment analysis, basic reporting.</p>
+          </div>
+          <div class="card skill-card">
+            <h3>Visual & Content Tools</h3>
+            <p>Canva, PowerPoint, Adobe Photoshop, Premiere Pro.</p>
+          </div>
+          <div class="card skill-card">
+            <h3>Languages</h3>
+            <p>English, Mandarin, basic Cantonese.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2>Let’s connect.</h2>
+            <p>I am open to entry-level opportunities in marketing, media planning, communications, content, and digital marketing support in Hong Kong.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:lirielzhang07@gmail.com">Email</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/wenli-zhang-693ba2299/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-secondary" href="assets/Wenli_Zhang_CV.pdf" target="_blank" rel="noopener">CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Wenli Zhang. Marketing portfolio.</div>
+  </footer>
+</body>
+</html>
